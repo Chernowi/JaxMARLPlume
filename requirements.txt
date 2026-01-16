@@ -1,0 +1,14 @@
+# Note: install the appropriate JAX build (CPU/GPU/TPU) for your hardware.
+# We have tested JaxMARL up to JAX 0.4.36 and constrain to the 0.4.x series.
+jax
+jaxlib
+flax
+safetensors
+chex
+brax
+mujoco
+matplotlib
+pillow
+scipy
+gymnax
+wandb

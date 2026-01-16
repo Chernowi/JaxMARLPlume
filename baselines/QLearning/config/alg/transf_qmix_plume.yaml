@@ -1,0 +1,65 @@
+"NUM_ENVS": 8                   # Reduced to compensate for larger NUM_STEPS (memory tradeoff).
+"N_MINI_UPDATES": 1             # Keep high. We update the network 4 times per data chunk to squeeze more learning out of fewer environments.
+"NUM_STEPS": 100                # Must match max_steps to ensure complete episodes are collected.
+"BUFFER_SIZE": 15000            # Larger buffer for more diverse samples
+"BUFFER_BATCH_SIZE": 32         # Reduced from 128 to 64. Saves VRAM but still reduces noise better than 32.
+"TOTAL_TIMESTEPS": 20000000
+
+"AGENT_INIT_SCALE": 1.
+"AGENT_HIDDEN_DIM": 32          # Kept at 64. Going lower (32) breaks attention mechanisms.
+"AGENT_TRANSF_NUM_LAYERS": 2
+"AGENT_TRANSF_NUM_HEADS": 4     # 64 dim / 4 heads = 16 dim per head (Stable).
+"AGENT_TRANSF_DIM_FF": 32      # Reduced from 256. This is the biggest VRAM saver in Transformers.
+
+"MIXER_INIT_SCALE": 0.01
+"MIXER_TRANSF_NUM_LAYERS": 2
+"MIXER_TRANSF_NUM_HEADS": 4
+"MIXER_TRANSF_DIM_FF": 32     # Match Agent FF reduction.
+
+"USE_FAST_ATTENTION": True 
+"SCALE_INPUTS": False              # Enable input BatchNorm scaling - critical for stability
+"EMBEDDER_USE_RELU": False
+"EPSILON_START": 1.0
+"EPSILON_FINISH": 0.05           
+"EPSILON_ANNEAL_TIME": 500000   # Slower exploration decay
+"MAX_GRAD_NORM": 10.            # Tight clipping prevents the "small batch noise" from exploding gradients.
+"TARGET_UPDATE_INTERVAL": 200     # More frequent updates
+"LR": 0.001                    # Lower LR is safer when batch sizes are smaller.
+"LR_DECAY_TYPE":
+"EPS_ADAM": 0.000001
+"TD_LAMBDA_LOSS": True            # Enable TD-lambda for better credit assignment with sparse rewards
+"TD_LAMBDA": 0.6                  # Lower for faster credit assignment
+"GAMMA": 0.9                      # Lower for sparse rewards
+"VERBOSE": False
+"WANDB_ONLINE_REPORT": True
+"NUM_TEST_EPISODES": 16         # Reduced test batch size to prevent OOM during testing phase.
+"TEST_INTERVAL": 100000
+
+# Environment 
+"ENV_NAME": "plume"
+"ENV_KWARGS":
+  "num_agents": 4                 # Fixed: was 'n_agents' which is silently ignored
+  "data_path": "episode_data/plume/env_blurred.npz"
+  "data_key": "contamination"
+  "contamination_mode": "continuous"
+  "dynamic_mode": false
+  "data_loop": true
+  "binary_threshold": 0.5
+  "boundary_threshold": 0.5
+  "map_width": 2500
+  "map_height": 1667
+  "max_steps": 100
+  "speed": 10.0
+  "turn_rate": 0.45
+  "turn_multipliers": [-1.0, -0.5, 0.0, 0.5, 1.0]
+  "exclusion_radius": 40
+  "comm_radius": 1000
+  "prox_D_max": 50
+  "r_boundary_crossing": 1.0
+  "collision_radius": 10.0
+  "agent_collision_penalty": -0.5
+  "max_samples": 400
+  "use_proximity_sensors": true
+  "reflect_on_bounds": false
+  "spawn_at_boundary": true
+  "spawn_radius": 60

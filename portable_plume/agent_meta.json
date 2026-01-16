@@ -1,0 +1,10 @@
+{
+  "use_fast_attention": true,
+  "kernel_epsilon": 0.001,
+  "layernorm_epsilon": 1e-6,
+  "batchnorm_epsilon": 1e-5,
+  "relu_embedder": false,
+  "scale_inputs": false,
+  "dropout_prob": 0.0
+}
+
